@@ -1,0 +1,83 @@
+/* إعدادات عامة */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: 'Tajawal', sans-serif; background-color: #fcfcfc; color: #333; line-height: 1.6; }
+.container { width: 90%; max-width: 1000px; margin: 0 auto; }
+
+/* الهيدر */
+header { background-color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+.logo { font-size: 1.5rem; font-weight: bold; color: #e91e63; }
+nav a { text-decoration: none; color: #555; margin-right: 20px; font-weight: 600; transition: color 0.3s; }
+nav a:hover { color: #e91e63; }
+.cart-icon { color: #e91e63; cursor: pointer; }
+
+/* الواجهة والمنتجات */
+.hero {
+    /* الخلفية الجديدة (زهور متنوعة) */
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1654538952757-547c49aae98a?q=80&w=878&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+.hero p { font-size: 1.2rem; margin-bottom: 20px; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); }
+.btn { display: inline-block; background-color: #e91e63; color: white; padding: 10px 30px; text-decoration: none; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: background 0.3s; }
+.btn:hover { background-color: #c2185b; }
+
+/* تنسيق الفلترة والمنتجات */
+.products-section { padding: 60px 5%; text-align: center; }
+.section-title { margin-bottom: 30px; font-size: 2rem; color: #444; text-align: center; }
+
+/* أزرار الفلترة */
+.filter-container { margin-bottom: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.filter-btn { padding: 8px 20px; border: 2px solid #e91e63; background-color: transparent; color: #e91e63; border-radius: 20px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: bold; transition: all 0.3s; }
+.filter-btn:hover, .filter-btn.active { background-color: #e91e63; color: white; }
+
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.product-card:hover { transform: translateY(-5px); }
+.product-card img { width: 100%; height: 200px; object-fit: cover; }
+.product-card h3 { margin: 15px 0 5px; font-size: 1.2rem; }
+.product-card .price { font-size: 1.2rem; color: #e91e63; font-weight: bold; margin: 10px 0; }
+.btn-cart { background-color: #4caf50; color: white; border: none; padding: 10px 20px; width: 100%; cursor: pointer; font-size: 1rem; transition: background 0.3s; }
+.btn-cart:hover { background-color: #388e3c; }
+
+/* الأقسام الأخرى */
+.about-section { background-color: #fff0f5; padding: 60px 20px; text-align: center; }
+.contact-section { padding: 60px 20px; background-color: white; }
+.contact-form-container { max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.contact-form-container input, .contact-form-container textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Tajawal', sans-serif; }
+footer { background-color: #333; color: white; text-align: center; padding: 20px; }
+
+/* تنسيقات نافذة السلة */
+.cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
+.cart-content { background-color: white; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px; position: relative; max-height: 80vh; overflow-y: auto; text-align: right; }
+.close-btn { position: absolute; top: 10px; left: 15px; font-size: 25px; cursor: pointer; color: #888; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0; }
+.item-info { display: flex; flex-direction: column; text-align: right; }
+.item-price { font-size: 0.9rem; color: #888; }
+.cart-total { margin-top: 20px; text-align: left; font-size: 1.2rem; padding-top: 10px; border-top: 2px solid #eee; }
+.btn-remove { background-color: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; transition: background 0.3s; font-family: 'Tajawal', sans-serif; }
+.btn-remove:hover { background-color: #d32f2f; }
+
+/* زر الواتساب */
+.whatsapp-btn {
+    position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white;
+    padding: 10px 15px; border-radius: 50px; text-decoration: none; font-weight: bold;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 9999;
+    display: flex; align-items: center; gap: 5px; transition: transform 0.3s;
+}
+.whatsapp-btn:hover { transform: scale(1.1); }
+
+/* أنيميشن النبض */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(233, 30, 99, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0); }
+}
+.hero .btn { animation: pulse 2s infinite; }

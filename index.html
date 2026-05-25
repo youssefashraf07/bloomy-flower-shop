@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomy Flower Shop | متجر الزهور</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <header data-aos="fade-down">
+        <div class="logo">🌸 Bloomy Shop</div>
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#about">من نحن</a>
+            <a href="#contact">اتصل بنا</a>
+            <a href="#" onclick="toggleCart()" class="cart-icon">
+                🛒 السلة (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+<!--cart section-->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>سلة المشتريات</h2>
+            <div id="cart-items">
+                <p>السلة فارغة حالياً...</p>
+            </div>
+            <div class="cart-total">
+                <strong>الإجمالي: <span id="total-price">0</span> ج.م</strong>
+            </div>
+            <button class="btn" onclick="alert('شكراً لطلبك! سنتواصل معك قريباً.')">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-aos="fade-down" data-aos-duration="1200">اجعل يومك أكثر إشراقاً</h1>
+            <p data-aos="fade-up" data-aos-delay="200">أجمل باقات الزهور الطبيعية لجميع المناسبات السعيدة، تصلك أينما كنت.</p>
+            <a href="#products" class="btn" data-aos="zoom-in" data-aos-delay="400">تسوق الآن</a>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <h2 class="section-title" data-aos="fade-right">باقاتنا المميزة 🌹</h2>
+        
+        <div class="filter-container" data-aos="fade-up">
+            <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('red')">زهور حمراء ❤️</button>
+            <button class="filter-btn" onclick="filterProducts('white')">زهور بيضاء 🤍</button>
+            <button class="filter-btn" onclick="filterProducts('yellow')">زهور صفراء 💛</button>
+        </div>
+
+        <div class="products-grid">
+            
+            <div class="product-card" data-category="red" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ورد جوري">
+                <h3>باقة الحب</h3>
+                <p>باقة كلاسيكية من الورد الأحمر.</p>
+                <div class="price">150 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('باقة الحب', 150)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="yellow" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="عباد الشمس">
+                <h3>شروق الشمس</h3>
+                <p>زهور عباد الشمس المشرقة.</p>
+                <div class="price">120 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('شروق الشمس', 120)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="yellow" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1589517575452-18a6d4c3f2e6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="ورد أصفر">
+                <h3>الذهب الصافي</h3>
+                <p>باقة من الورد الجوري الأصفر النادر.</p>
+                <div class="price">190 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('الذهب الصافي', 190)">أضف للسلة</button>
+            </div>
+
+             <div class="product-card" data-category="white" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1542515719-903c47f29a13?q=80&w=611&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="زهور بيضاء">
+                <h3>النقاء الأبيض</h3>
+                <p>باقة من الزهور البيضاء.</p>
+                <div class="price">200 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('النقاء الأبيض', 200)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="yellow" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1455758797458-c867ae8570fa?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="توليب أصفر">
+                <h3>توليب السعادة</h3>
+                <p>زهور التوليب الصفراء المبهجة.</p>
+                <div class="price">175 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('توليب السعادة', 175)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="white" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1713384164025-37a0af7659f3?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="زهور الزنبق">
+                <h3>عطر الزنبق</h3>
+                <p>باقة من زهور الزنبق الفواحة.</p>
+                <div class="price">160 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('عطر الزنبق', 160)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="white" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1710297758467-2265ec4fb891?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="زهور الياسمين">
+                <h3>طوق الياسمين</h3>
+                <p>باقة ناعمة من الياسمين الأبيض.</p>
+                <div class="price">100 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('طوق الياسمين', 100)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="yellow" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1581388112960-a12e9597ca26?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bmFyY2lzc3VzJTIwZmxvd2VyfGVufDB8fDB8fHww" alt="زهور النرجس">
+                <h3>إشراقة النرجس</h3>
+                <p>زهور النرجس البري الصفراء الجميلة.</p>
+                <div class="price">140 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('إشراقة النرجس', 140)">أضف للسلة</button>
+            </div>
+
+            <div class="product-card" data-category="red" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1589998794164-8d3a7d36150e?q=80&w=770&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="زهور الفاوانيا">
+                <h3>الفاوانيا الوردية</h3>
+                <p>زهور الفاوانيا المبهجة للمناسبات.</p>
+                <div class="price">220 ج.م</div>
+                <button class="btn-cart" onclick="addToCart('الفاوانيا الوردية', 220)">أضف للسلة</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about-section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">من نحن 🌷</h2>
+            <p>
+                نحن في <strong>Bloomy Flower Shop</strong> نؤمن بأن الزهور هي لغة المشاعر. 
+                بدأنا رحلتنا بشغف بسيط لنشر الجمال والسعادة من خلال تنسيقات زهور فريدة تناسب كل الأذواق.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section" data-aos="zoom-in">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا 📩</h2>
+            <div class="contact-form-container">
+                <form action="https://formspree.io/f/mqardaeg" method="POST" id="contact-form">
+                    <input type="text" name="name" placeholder="الاسم" required>
+                    <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+                    <textarea name="message" placeholder="رسالتك أو استفسارك..." rows="5" required></textarea>
+                    <button type="submit" class="btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2025 - Bloomy Flower Shop 🌸</p>
+    </footer>
+
+    <a href="https://wa.me/201000000000" target="_blank" class="whatsapp-btn">
+        <span>تواصل واتساب</span> 📞
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
